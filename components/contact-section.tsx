@@ -120,7 +120,12 @@ export default function ContactSection() {
               >
                 <span className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground">
                   <Mail className="h-4 w-4 text-primary" />
-                  Email direct
+                  <span>
+                    <span className="block">{PROFILE.email}</span>
+                    <span className="block font-mono text-[11px] text-muted-foreground">
+                      {PROFILE.emailSecondary}
+                    </span>
+                  </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
               </a>
@@ -130,7 +135,12 @@ export default function ContactSection() {
               >
                 <span className="flex items-center gap-3 text-muted-foreground group-hover:text-foreground">
                   <Phone className="h-4 w-4 text-primary" />
-                  {PROFILE.phone}
+                  <span>
+                    <span className="block">{PROFILE.phone}</span>
+                    <span className="block font-mono text-[11px] text-muted-foreground">
+                      {PROFILE.phoneSecondary}
+                    </span>
+                  </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
               </a>

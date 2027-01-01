@@ -34,28 +34,30 @@ export default function AboutSection() {
               sens du produit.
             </h2>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Étudiant en 3e année Systèmes et Réseaux à l&apos;Institut Africain
-              d&apos;Informatique (IAI Cameroun) et développeur Backend chez Yarid
-              Company. Je passe avec aisance d&apos;une socket ICMP en Python pur à
-              une interface Next.js ciselée.
+              Diplômé ingénieur de l&apos;Institut Africain d&apos;Informatique
+              (IAI Cameroun) avec 2 ans d&apos;expérience, je développe des
+              produits SaaS, mobiles et sécurisés chez Koryx SARL. Je passe avec
+              aisance d&apos;une socket ICMP en Python pur à une interface
+              Next.js ciselée ou un audit OWASP Top 10.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Soft Skills
+                  Expérience
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                  Leadership, autonomie, rigueur terrain, pédagogie & esprit
-                  d&apos;équipe.
+                  2 ans de pratique terrain : SaaS, APIs, mobile App Store &
+                  sécurité web.
                 </p>
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Cap actuel
+                  Profil Cyber
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                  Architecture distribuée, pentesting web, Rust & IA appliquée.
+                  TryHackMe (FosX), HackTheBox (HacXYZ123), Burp Suite &
+                  pentesting web.
                 </p>
               </div>
             </div>

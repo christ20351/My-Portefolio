@@ -7,26 +7,28 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Christ Fosso — Ingénieur Full-Stack & Cybersécurité",
+  title: "Christ Fosso — Développeur Full-Stack & Cybersécurité",
   description:
-    "Portfolio de Christ Dimitri Faha Fosso, développeur full-stack, étudiant en Systèmes & Réseaux à l'IAI Cameroun et passionné de cybersécurité et d'intelligence artificielle.",
+    "Portfolio de Christ Dimitri Faha Fosso, développeur full-stack et pentester web avec 2 ans d'expérience chez Koryx SARL. Projets ProxyPulse, Koryx Hub, Waylo, VIGIL et Yarid.",
   keywords: [
     "Christ Fosso",
     "Développeur Full-Stack",
     "Cybersécurité",
     "Yaoundé",
     "Cameroun",
+    "Koryx SARL",
+    "ProxyPulse",
+    "Koryx Hub",
+    "Waylo",
+    "VIGIL",
     "Next.js",
     "FastAPI",
-    "Python",
-    "VIGIL",
-    "IAI Cameroun",
   ],
   authors: [{ name: "Christ Fosso", url: "https://github.com/christ20351" }],
   openGraph: {
-    title: "Christ Fosso — Ingénieur Full-Stack & Cybersécurité",
+    title: "Christ Fosso — Développeur Full-Stack & Cybersécurité",
     description:
-      "Je conçois des systèmes rapides, sûrs et mémorables. Projets VIGIL, Yarid, Skora Console, LoraOne et outils réseau from scratch.",
+      "2 ans d'expérience en développement SaaS, mobile, APIs et cybersécurité web. Découvrez ProxyPulse, Koryx Hub, Waylo, VIGIL et Yarid.",
     type: "website",
     locale: "fr_FR",
   },

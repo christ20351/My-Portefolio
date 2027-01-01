@@ -5,7 +5,7 @@ export function asset(path: string): string {
   return `${BASE_PATH}${path}`;
 }
 
-export type ProjectCategory = "all" | "systems" | "fullstack" | "ai";
+export type ProjectCategory = "all" | "saas" | "systems" | "fullstack" | "mobile";
 
 export interface Project {
   id: string;
@@ -23,6 +23,8 @@ export interface Project {
   stack: string[];
   github?: string;
   demo?: string;
+  privateSource?: boolean;
+  storeNote?: string;
   featured?: boolean;
 }
 
@@ -59,43 +61,121 @@ export const PROFILE = {
   name: "Christ Fosso",
   fullName: "Christ Dimitri Faha Fosso",
   monogram: "CF",
-  role: "Ingénieur Logiciel Full-Stack & Cybersécurité",
+  role: "Développeur Full-Stack & Cybersécurité · 2 ans d'expérience",
   location: "Yaoundé, Cameroun",
   coordinates: "3.8480° N, 11.5021° E",
   timezone: "Africa/Douala",
   email: "haurushaurus48@gmail.com",
+  emailSecondary: "christdimitri382@gmail.com",
   phone: "+237 657 93 68 06",
+  phoneSecondary: "+237 681 34 35 71",
   phoneHref: "tel:+237657936806",
   github: "https://github.com/christ20351",
   linkedin: "https://linkedin.com/in/Christ-fosso",
-  cvPath: "/cv/mon CV.pdf.jpg",
+  tryhackme: "FosX",
+  hackthebox: "HacXYZ123",
+  cvPath: "/cv/Fosso_Christ_CV.pdf",
+  cvFilename: "Fosso_Christ_CV.pdf",
   availability: "Disponible pour missions & collaborations — 2027",
   headline: "Je conçois des systèmes rapides, sûrs et mémorables.",
   subheadline:
-    "Étudiant en Systèmes & Réseaux à l'IAI Cameroun, développeur full-stack et passionné de cybersécurité offensive et défensive. J'allie architecture rigoureuse, interfaces d'exception et culture terrain.",
+    "Ingénieur full-stack avec 2 ans d'expérience (SaaS, APIs, mobile & cybersécurité web), actuellement chez Koryx SARL. Je construis des produits rapides, sécurisés et prêts pour la production.",
   stats: [
-    { value: "19+", label: "Dépôts open-source", note: "Sur GitHub" },
-    { value: "02", label: "CTF HackTheBox", note: "Red & Blue Team" },
-    { value: "06+", label: "Produits livrés", note: "Web, Mobile & Ops" },
-    { value: "3e", label: "Année IAI", note: "Systèmes & Réseaux" },
+    { value: "2+", label: "Ans d'expérience", note: "Full-Stack & Cyber" },
+    { value: "09+", label: "Projets & SaaS", note: "Web, Mobile & Ops" },
+    { value: "OWASP", label: "Sécurité Web", note: "Pentest & CTF HTB" },
+    { value: "19+", label: "Dépôts GitHub", note: "Open-source & R&D" },
   ],
 };
 
 export const MARQUEE_ITEMS = [
+  "2 ans d'expérience",
   "Full-Stack Engineering",
+  "SaaS & Automatisation",
   "Next.js & TypeScript",
   "FastAPI & Python",
-  "Rust Systems",
-  "Cybersécurité & CTF",
-  "Architecture API",
+  "Mobile & App Store",
+  "Cybersécurité & OWASP",
   "PostgreSQL & Prisma",
-  "Intelligence Artificielle",
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: "vigil",
+    id: "proxypulse",
     index: "01",
+    title: "ProxyPulse",
+    subtitle: "SaaS d'automatisation de visites Google & SEO",
+    category: "saas",
+    categoryLabel: "SaaS & Automatisation",
+    year: "2026",
+    status: "En production · Koryx",
+    image: "/projects/proxypulse.jpg",
+    summary:
+      "Plateforme SaaS conçue chez Koryx SARL pour automatiser des visites organiques via Google sur des sites web afin d'améliorer leur référencement naturel.",
+    details:
+      "ProxyPulse orchestre le pilotage de navigateurs automatisés, des scénarios de navigation configurables et une exécution planifiée pour simuler des parcours réalistes de recherche et d'engagement SEO à grande échelle.",
+    highlights: [
+      "Pilotage automatisé de navigateurs et scénarios de navigation personnalisables",
+      "Planification et orchestration distribuée des campagnes de visites Google",
+      "Interface SaaS complète pour suivre l'exécution et optimiser les paramètres SEO",
+    ],
+    stack: ["SaaS", "Automatisation", "Browser Automation", "Full-Stack", "API REST"],
+    demo: "https://proxypulse.koryx.net",
+    privateSource: true,
+    featured: true,
+  },
+  {
+    id: "koryxhub",
+    index: "02",
+    title: "Koryx Hub",
+    subtitle: "Plateforme d'analyse de marché & signaux en direct",
+    category: "saas",
+    categoryLabel: "SaaS & FinTech",
+    year: "2026",
+    status: "En production · Koryx",
+    image: "/projects/koryxhub.jpg",
+    summary:
+      "Hub de trading développé chez Koryx SARL regroupant signaux Forex, or, indices, énergie et crypto suivis en direct, graphiques temps réel et calendrier économique.",
+    details:
+      "Conçu pour une transparence totale : chaque signal publié (entrée, stop loss, objectifs) est suivi bougie par bougie et archivé dans l'historique complet. La plateforme intègre lecture de tendance multi-unités (H1/H4/D1), alertes en direct et authentification Google.",
+    highlights: [
+      "Suivi en temps réel des signaux day & swing sur Forex, métaux, indices et crypto",
+      "Graphiques interactifs avec indicateurs propriétaires, alertes et historique vérifié",
+      "Lecture de structure de marché (H1, H4, D1) et calendrier économique public",
+    ],
+    stack: ["Next.js", "TypeScript", "Temps réel", "Auth Google", "FinTech"],
+    demo: "https://hub.koryx.net",
+    privateSource: true,
+    featured: true,
+  },
+  {
+    id: "waylo",
+    index: "03",
+    title: "Waylo",
+    subtitle: "Suivi de bus scolaire en temps réel",
+    category: "mobile",
+    categoryLabel: "Mobile · App Store",
+    year: "2026",
+    status: "Disponible sur l'App Store",
+    image: "/projects/waylo.jpg",
+    summary:
+      "Application mobile et plateforme web permettant aux parents et établissements de suivre les trajets de bus scolaires en temps réel.",
+    details:
+      "Waylo apporte sérénité et visibilité au quotidien autour du transport scolaire : suivi GPS des véhicules en direct, suivi des itinéraires et expérience fluide accessible directement sur iOS via l'App Store ainsi que sur le web.",
+    highlights: [
+      "Géolocalisation et suivi des bus scolaires en temps réel",
+      "Expérience mobile publiée et disponible sur l'App Store",
+      "Portail dédié pour coordonner trajets, arrêts et visibilité des familles",
+    ],
+    stack: ["Mobile", "App Store (iOS)", "Temps réel", "GPS Tracking", "TypeScript"],
+    demo: "https://waylo.skora.app",
+    privateSource: true,
+    storeNote: "Disponible sur l'App Store",
+    featured: true,
+  },
+  {
+    id: "vigil",
+    index: "04",
     title: "VIGIL v2.0",
     subtitle: "Système de monitoring centralisé temps réel",
     category: "systems",
@@ -115,16 +195,15 @@ export const PROJECTS: Project[] = [
     stack: ["Python 3.11+", "FastAPI", "WebSockets", "Linux", "Windows", "Monitoring"],
     github: "https://github.com/christ20351/VIGIL",
     demo: "https://vigil-monitoring.vercel.app",
-    featured: true,
   },
   {
     id: "yarid",
-    index: "02",
+    index: "05",
     title: "Yarid",
     subtitle: "Marketplace e-commerce multi-vendeurs",
     category: "fullstack",
     categoryLabel: "Full-Stack",
-    year: "2025—2026",
+    year: "2024—2025",
     status: "En production",
     image: "/yarid.png",
     summary:
@@ -138,15 +217,15 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["Next.js", "Node.js", "TypeScript", "Prisma ORM", "PostgreSQL", "Turborepo"],
     demo: "https://yarid.cm",
-    featured: true,
+    privateSource: true,
   },
   {
     id: "skora",
-    index: "03",
+    index: "06",
     title: "Skora Console",
     subtitle: "Console d'accompagnement pédagogique adaptatif",
-    category: "ai",
-    categoryLabel: "IA & EdTech",
+    category: "saas",
+    categoryLabel: "EdTech & SaaS",
     year: "2026",
     status: "Prototype avancé",
     image: "/projects/skora.jpg",
@@ -161,11 +240,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Framer Motion"],
     github: "https://github.com/christ20351/skora-console",
-    featured: true,
   },
   {
     id: "loraone",
-    index: "04",
+    index: "07",
     title: "LoraOne",
     subtitle: "Plateforme B2C de formations en ligne",
     category: "fullstack",
@@ -187,7 +265,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "network-tools",
-    index: "05",
+    index: "08",
     title: "Network Tools",
     subtitle: "Outils réseau écrits from scratch",
     category: "systems",
@@ -209,7 +287,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "yoona",
-    index: "06",
+    index: "09",
     title: "Yoona",
     subtitle: "Identité & landing page B2B supply-chain",
     category: "fullstack",
@@ -235,127 +313,143 @@ export const CAPABILITIES: CapabilityGroup[] = [
   {
     index: "01",
     title: "Architecture & Backend",
-    subtitle: "APIs fiables, typées et prêtes pour la charge",
+    subtitle: "APIs fiables, SaaS & automatisation",
     description:
-      "Conception de services REST et temps réel (WebSockets), modélisation relationnelle exigeante, authentification sécurisée et déploiement automatisé.",
-    stack: ["Node.js", "Express 5", "FastAPI", "Python", "Spring Boot", "PostgreSQL", "Prisma", "MySQL"],
+      "Conception de services REST et temps réel (WebSockets), bases de données PostgreSQL exigeantes, automatisation / scraping et intégrations d'APIs tierces prêtes pour la production.",
+    stack: ["Node.js", "Express", "FastAPI", "Python", "PostgreSQL", "Prisma", "Automatisation", "Scraping"],
   },
   {
     index: "02",
     title: "Frontend & Mobile",
-    subtitle: "Interfaces rapides, éditoriales et fluides",
+    subtitle: "Interfaces rapides, éditoriales & App Store",
     description:
-      "Expériences web et mobiles haute finition avec animations chorégraphiées, accessibilité, performance Core Web Vitals et design systems durables.",
-    stack: ["Next.js", "React 19", "React Native", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      "Expériences web et mobiles haute finition avec animations chorégraphiées, suivi temps réel, accessibilité, performance et publication sur mobile.",
+    stack: ["Next.js", "React", "React Native", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"],
   },
   {
     index: "03",
-    title: "Systèmes, Réseaux & Cyber",
-    subtitle: "Culture bas niveau, défense et pentest web",
+    title: "Cybersécurité & Pentest Web",
+    subtitle: "Audits OWASP Top 10, Red & Blue Team",
     description:
-      "Développement d'outils réseau sans dépendances, monitoring multi-plateforme Linux/Windows, participation active aux CTF Red & Blue Team.",
-    stack: ["Rust", "Linux", "TCP/IP & ICMP", "Pentest Web", "HackTheBox CTF", "CI/CD GitHub Actions"],
+      "Approche Secure by Design : audits complets et détection de vulnérabilités (XSS, CSRF, SQLi), rédaction de rapports PoC, correctifs et participation aux CTF HackTheBox / TryHackMe.",
+    stack: ["Burp Suite", "OWASP ZAP", "Kali Linux", "Nmap", "OWASP Top 10", "XSS / CSRF / SQLi", "Rust", "Linux"],
   },
   {
     index: "04",
-    title: "IA Appliquée & Produit",
-    subtitle: "Outils intelligents ancrés dans le réel",
+    title: "Produits Métier & IA",
+    subtitle: "Outils concrets à fort impact terrain",
     description:
-      "Intégration de diagnostics adaptatifs, d'automatisations IA et d'interfaces pragmatiques qui font gagner du temps aux équipes et aux utilisateurs.",
-    stack: ["Diagnostic adaptatif", "Automation Python", "Data Science", "Prototypage rapide", "UX Produit"],
+      "Livraison rapide de plateformes complètes (FinTech, EdTech, SaaS SEO, mobilité scolaire, e-commerce) avec une forte autonomie produit et technique.",
+    stack: ["FinTech & Signaux", "SEO Automation", "Suivi GPS Temps Réel", "Diagnostic adaptatif", "Git / GitHub"],
   },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "yarid",
-    period: "Mai 2025 — Présent",
-    role: "Développeur Backend",
-    org: "Yarid Company",
-    location: "Remote · Yaoundé",
+    id: "koryx",
+    period: "2026 — Présent",
+    role: "Développeur Full-Stack",
+    org: "Koryx SARL",
+    location: "Yaoundé, Cameroun",
     type: "work",
     summary:
-      "Développement en équipe de la marketplace e-commerce Yarid permettant aux vendeurs de proposer leurs produits et de traiter les commandes clients.",
+      "Conception et développement de plusieurs produits SaaS et plateformes métier en production, dont ProxyPulse et Koryx Hub.",
     impact: [
-      "Conception des APIs backend et de la base de données PostgreSQL avec Prisma",
-      "Travail collaboratif en monorepo TypeScript / Turborepo dans le respect des délais",
+      "ProxyPulse (proxypulse.koryx.net) : SaaS d'automatisation de visites Google pour le SEO — pilotage de navigateurs, scénarios configurables et exécution planifiée",
+      "Koryx Hub (hub.koryx.net) : plateforme d'analyse de marché et de signaux en direct (Forex, or, indices, énergie, crypto) avec historique transparent",
+      "Plateforme de mise en relation bailleurs / locataires (annonces, filtres, messagerie) et outils métier internes",
     ],
-    skills: ["Node.js", "TypeScript", "Prisma", "PostgreSQL", "Travail d'équipe"],
+    skills: ["Next.js", "TypeScript", "Node.js", "Automatisation", "APIs REST", "PostgreSQL"],
+  },
+  {
+    id: "shaderl",
+    period: "2024 — 2025",
+    role: "Stagiaire Développeur Full-Stack",
+    org: "Shaderl Company",
+    location: "Yaoundé, Cameroun",
+    type: "work",
+    summary:
+      "Contribution à une application de paiement bancaire sécurisée (projet confidentiel) selon les principes Secure by Design.",
+    impact: [
+      "Développement d'interfaces React et d'APIs Node.js performantes",
+      "Chiffrement des données sensibles, gestion sécurisée des sessions et validation stricte des entrées",
+    ],
+    skills: ["React", "Node.js", "Secure by Design", "Chiffrement", "Sessions"],
+  },
+  {
+    id: "afec",
+    period: "2024 — 2025",
+    role: "Stagiaire Cybersécurité & Pentesting Web",
+    org: "AFEC Cameroun",
+    location: "Yaoundé, Cameroun",
+    type: "cyber",
+    summary:
+      "Audit complet et tests d'intrusion web orientés OWASP Top 10 avec accompagnement sur la remédiation.",
+    impact: [
+      "Détection de failles XSS, CSRF et injections SQL via Burp Suite, OWASP ZAP et Nmap",
+      "Rédaction de rapports détaillés avec PoC, classification des risques et mise en œuvre des correctifs",
+    ],
+    skills: ["Burp Suite", "OWASP ZAP", "Nmap", "OWASP Top 10", "XSS / CSRF / SQLi"],
   },
   {
     id: "htb-holmes",
-    period: "22 — 26 Sept. 2025",
+    period: "Sept. 2025",
     role: "Blue Teamer — Holmes CTF",
-    org: "HackTheBox",
+    org: "HackTheBox (HacXYZ123)",
     location: "En ligne",
     type: "cyber",
     summary:
-      "Participation au Holmes CTF 2025, premier événement en ligne orienté défense (Blue Team) organisé par HackTheBox — certificat de participation obtenu.",
+      "Participation au Holmes CTF 2025, événement international orienté défense (Blue Team) organisé par HackTheBox — certificat obtenu.",
     impact: [
       "Investigation d'incidents, analyse de traces et raisonnement défensif sous contrainte de temps",
-      "Collaboration structurée et persévérance sur des scénarios cyber réalistes",
+      "Également actif sur TryHackMe sous le pseudo FosX",
     ],
     skills: ["Blue Team", "Forensics", "Analyse", "HackTheBox"],
   },
   {
     id: "htb-ambassador",
-    period: "01 — 03 Août 2025",
+    period: "Août 2025",
     role: "Red Teamer — Ambassador CTF",
-    org: "HackTheBox",
+    org: "HackTheBox (HacXYZ123)",
     location: "En ligne",
     type: "cyber",
     summary:
-      "Participation au Meetup Ambassador CTF organisé par la plateforme de hacking éthique HackTheBox — certificat de participation obtenu.",
+      "Participation au Meetup Ambassador CTF organisé par HackTheBox — certificat de participation obtenu.",
     impact: [
       "Exploration offensive, résolution de challenges web et réseau en équipe",
-      "Développement d'automatisations rapides et gestion de la pression en compétition",
+      "Développement de scripts d'automatisation rapides en compétition",
     ],
-    skills: ["Red Team", "Pentest Web", "CTF", "Esprit d'équipe"],
+    skills: ["Red Team", "Pentest Web", "CTF", "Python"],
   },
   {
-    id: "sliim",
-    period: "Janv. — Mars 2025",
-    role: "Support Technique & Formateur",
-    org: "Sliim Technologies",
+    id: "yarid",
+    period: "2023 — 2025",
+    role: "Développeur Full-Stack / Backend",
+    org: "Yarid Company",
     location: "Remote · Yaoundé",
     type: "work",
     summary:
-      "Accompagnement technique des clients autour du produit Cristal5 et animation de sessions de formation à la prise en main du logiciel.",
+      "Développement d'applications web complètes et de la marketplace e-commerce Yarid permettant aux vendeurs de proposer leurs produits et gérer les commandes.",
     impact: [
-      "Résolution méthodique des incidents et vulgarisation claire des workflows",
-      "Communication orientée utilisateur et pédagogie active",
+      "APIs REST performantes (React, Next.js, Node.js, PostgreSQL, Prisma) en monorepo Turborepo",
+      "Responsive design, optimisation et résolution de bugs critiques en production",
     ],
-    skills: ["Pédagogie", "Support N1/N2", "Communication", "Cristal5"],
+    skills: ["Next.js", "Node.js", "TypeScript", "Prisma", "PostgreSQL"],
   },
   {
-    id: "iai",
-    period: "Nov. 2023 — Présent",
-    role: "Formation Systèmes & Réseaux (3e année)",
-    org: "Institut Africain d'Informatique (IAI)",
+    id: "iai-ing",
+    period: "2025",
+    role: "Diplôme d'Ingénieur",
+    org: "Institut Africain d'Informatique (IAI Cameroun)",
     location: "Yaoundé, Cameroun",
     type: "education",
     summary:
-      "Cursus en Génie Informatique / Systèmes et Réseaux, enrichi par des projets personnels full-stack, cybersécurité et intelligence artificielle.",
+      "Diplôme d'Ingénieur obtenu à l'IAI Cameroun, complété par le DTS en Informatique (2024 — 2025).",
     impact: [
-      "Acquisition des fondamentaux systèmes Linux, réseaux, algorithmique et génie logiciel",
-      "Apprentissage autonome de Rust, Next.js, FastAPI et sécurité offensive",
+      "Spécialisation génie logiciel, systèmes, réseaux et sécurité informatique",
+      "Solides bases en architecture logicielle, bases de données et programmation multi-langages",
     ],
-    skills: ["Linux", "Réseaux", "Génie Logiciel", "SQL", "Java"],
-  },
-  {
-    id: "bac",
-    period: "2022 — 2023",
-    role: "Baccalauréat Scientifique (Série C)",
-    org: "Lycée Bilingue d'Ekounou",
-    location: "Yaoundé, Cameroun",
-    type: "education",
-    summary:
-      "Spécialisation mathématiques et sciences physiques, avec participation à des ateliers de programmation et projets scientifiques. Obtenu avec mention.",
-    impact: [
-      "Bases rigoureuses en logique mathématique et résolution de problèmes",
-      "Premiers pas structurés en algorithmique et informatique",
-    ],
-    skills: ["Mathématiques", "Physique", "Algorithmique"],
+    skills: ["Génie Logiciel", "Systèmes & Réseaux", "Sécurité", "SQL", "Java"],
   },
 ];
 

@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Github,
+  Lock,
+  Smartphone,
+  X,
+} from "lucide-react";
 import {
   asset,
   type Project,
@@ -14,9 +21,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const FILTERS: { value: ProjectCategory; label: string }[] = [
   { value: "all", label: "Tous" },
-  { value: "systems", label: "Systèmes & Cyber" },
+  { value: "saas", label: "SaaS & FinTech" },
+  { value: "mobile", label: "Mobile" },
   { value: "fullstack", label: "Full-Stack" },
-  { value: "ai", label: "IA & EdTech" },
+  { value: "systems", label: "Systèmes & Cyber" },
 ];
 
 export default function ProjectsSection() {
@@ -306,7 +314,7 @@ export default function ProjectsSection() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   {selected.demo && (
                     <a
                       href={selected.demo}
@@ -315,10 +323,10 @@ export default function ProjectsSection() {
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       <ExternalLink className="h-4 w-4" />
-                      Voir en ligne
+                      Visiter le site
                     </a>
                   )}
-                  {selected.github && (
+                  {selected.github && !selected.privateSource && (
                     <a
                       href={selected.github}
                       target="_blank"
@@ -328,6 +336,18 @@ export default function ProjectsSection() {
                       <Github className="h-4 w-4" />
                       Code source
                     </a>
+                  )}
+                  {selected.privateSource && (
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-3 font-mono text-xs text-muted-foreground">
+                      <Lock className="h-3.5 w-3.5 text-sand" />
+                      Code source privé
+                    </span>
+                  )}
+                  {selected.storeNote && (
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-3 font-mono text-xs text-foreground/90">
+                      <Smartphone className="h-3.5 w-3.5 text-primary" />
+                      {selected.storeNote}
+                    </span>
                   )}
                 </div>
               </div>
