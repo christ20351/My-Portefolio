@@ -252,12 +252,12 @@ export default function ContactSection() {
                 />
               </div>
 
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <Magnetic>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center">
+                <Magnetic className="flex w-full justify-center sm:w-auto">
                   <button
                     type="submit"
                     id="contact-submit"
-                    className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
                   >
                     <Send className="h-4 w-4" />
                     Envoyer via e-mail
@@ -272,7 +272,7 @@ export default function ContactSection() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="mt-4 font-mono text-xs text-primary"
+                  className="mt-4 text-center font-mono text-xs text-primary"
                 >
                   Brouillon prêt — merci pour votre message !
                 </p>
