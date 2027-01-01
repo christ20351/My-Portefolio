@@ -1,155 +1,151 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Database } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  FaJava,
-  FaJs,
-  FaNodeJs,
-  FaPython,
-  FaRust,
-} from "react-icons/fa";
-import { SiHtml5, SiCss3 } from "react-icons/si";
-import {
-  RiTailwindCssFill,
-  RiNextjsLine,
-  RiReactjsLine,
-  RiReactjsFill,
-} from "react-icons/ri";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { CAPABILITIES } from "@/lib/portfolio-data";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function AboutSection() {
-  const skills = [
-    { name: "HTML5", icon: <SiHtml5 className="h-5 w-5" /> },
-    { name: "CSS3", icon: <SiCss3 className="h-5 w-5" /> },
-    { name: "JavaScript", icon: <FaJs className="h-5 w-5" /> },
-    { name: "TypeScript", icon: <SiHtml5 className="h-5 w-5" /> },
-    { name: "Java", icon: <FaJava className="h-5 w-5" /> },
-    { name: "Python", icon: <FaPython className="h-5 w-5" /> },
-    { name: "Rust", icon: <FaRust className="h-5 w-5" /> },
-    { name: "SQL", icon: <Database className="h-5 w-5" /> },
-    { name: "React Native", icon: <RiReactjsFill className="h-5 w-5" /> },
-    { name: "React", icon: <RiReactjsLine className="h-5 w-5" /> },
-    { name: "Next.js", icon: <RiNextjsLine className="h-5 w-5" /> },
-    { name: "Node.js", icon: <FaNodeJs className="h-5 w-5" /> },
-    { name: "Tailwind CSS", icon: <RiTailwindCssFill className="h-5 w-5" /> },
-  ];
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
+  const [activeIndex, setActiveIndex] = useState<string>(CAPABILITIES[0].index);
 
   return (
-    <section id="a-propos" className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-dots opacity-50"></div>
-      <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-background to-transparent z-10"></div>
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-background to-transparent z-10"></div>
-
-      <div className="container relative z-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col items-center text-center py-6 mb-12"
-        >
-          <div className="inline-flex items-center justify-center mb-4">
-            <span className="h-px w-8 bg-primary"></span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight px-4">
-              À propos de moi
+    <section
+      id="expertise"
+      className="relative border-t border-border bg-surface/35 py-24 md:py-32"
+    >
+      <div className="container">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left editorial manifesto column */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="lg:col-span-5"
+          >
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-sand">
+              02 — Expertise & vision
+            </p>
+            <h2 className="text-[clamp(2.2rem,4.6vw,3.7rem)] font-bold leading-[1.03] tracking-[-0.04em]">
+              L&apos;exigence du{" "}
+              <em className="editorial-italic text-primary">bas niveau</em>, le
+              sens du produit.
             </h2>
-            <span className="h-px w-8 bg-primary"></span>
-          </div>
-          <p className="max-w-2xl text-muted-foreground">
-            Passionné par la tech et l&apos;IT, j&apos;utilise ma curiosité et mon inventivité
-            pour résoudre des problèmes concrets et créer de la valeur.
-          </p>
-        </motion.div>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+              Étudiant en 3e année Systèmes et Réseaux à l&apos;Institut Africain
+              d&apos;Informatique (IAI Cameroun) et développeur Backend chez Yarid
+              Company. Je passe avec aisance d&apos;une socket ICMP en Python pur à
+              une interface Next.js ciselée.
+            </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pb-6 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
-          >
-            <div className="relative">
-              <h3 className="text-2xl font-bold inline-block">
-                Mon parcours
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary to-accent"></span>
-              </h3>
+            <div className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Soft Skills
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/90">
+                  Leadership, autonomie, rigueur terrain, pédagogie & esprit
+                  d&apos;équipe.
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Cap actuel
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/90">
+                  Architecture distribuée, pentesting web, Rust & IA appliquée.
+                </p>
+              </div>
             </div>
-            <p className="text-muted-foreground">
-              Étudiant en 3e année filière Systèmes et Réseaux à l&apos;IAI Cameroun,
-              je me forme activement en développement web, cybersécurité (pentesting web)
-              et data science. J&apos;ai découvert des frameworks modernes comme React et Next.js,
-              ainsi que des langages exigeants comme Rust.
-            </p>
-            <p className="text-muted-foreground">
-              En parallèle de mes études, je travaille comme développeur Backend freelance
-              chez Yarid Company. Ces expériences m&apos;ont confronté aux réalités du terrain :
-              deadlines, rigueur et travail d&apos;équipe.
-            </p>
-            <p className="text-muted-foreground">
-              Je me forme également au pentesting web et je m&apos;intéresse de près à
-              l&apos;intelligence artificielle, un domaine qui sera déterminant dans les années à venir.
-            </p>
-            <div className="relative pt-4">
-              <h3 className="text-2xl font-bold inline-block">
-                Soft Skills
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary to-accent"></span>
-              </h3>
-            </div>
-            <ul className="grid grid-cols-2 gap-4">
-              {[
-                "Leadership",
-                "Enthousiasme",
-                "Autonomie",
-                "Esprit d'équipe",
-                "Adaptabilité",
-                "Persévérance",
-              ].map((value, index) => (
-                <li key={index} className="flex items-center gap-2">
-                  <div className="h-2 w-2 bg-gradient-to-r from-primary to-accent rounded-full"></div>
-                  <span>{value}</span>
-                </li>
-              ))}
-            </ul>
           </motion.div>
 
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-3 gap-4"
-          >
-            {skills.map((skill, index) => (
-              <motion.div key={index} variants={item}>
-                <Card className="border-none shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <CardContent className="p-6 flex flex-col items-center text-center relative z-10">
-                    <div className="h-12 w-12 rounded-full bg-gradient-to-r from-primary/20 to-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <div className="text-primary group-hover:text-accent transition-colors duration-300">
-                        {skill.icon}
+          {/* Right interactive typographic rows */}
+          <div className="divide-y divide-border border-y border-border lg:col-span-7">
+            {CAPABILITIES.map((cap, idx) => {
+              const isOpen = activeIndex === cap.index;
+              return (
+                <motion.div
+                  key={cap.index}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                >
+                  <button
+                    type="button"
+                    id={`capability-${cap.index}`}
+                    aria-expanded={isOpen}
+                    onClick={() => setActiveIndex(cap.index)}
+                    onMouseEnter={() => setActiveIndex(cap.index)}
+                    className="group w-full py-7 text-left transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-baseline gap-5">
+                        <span
+                          className={`font-mono text-xs transition-colors ${
+                            isOpen ? "text-primary" : "text-muted-foreground"
+                          }`}
+                        >
+                          {cap.index}
+                        </span>
+                        <div>
+                          <h3
+                            className={`text-2xl font-semibold tracking-[-0.03em] transition-colors md:text-3xl ${
+                              isOpen
+                                ? "text-foreground"
+                                : "text-foreground/70 group-hover:text-foreground"
+                            }`}
+                          >
+                            {cap.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {cap.subtitle}
+                          </p>
+                        </div>
                       </div>
+                      <ArrowUpRight
+                        className={`mt-2 h-5 w-5 shrink-0 transition-all duration-300 ${
+                          isOpen
+                            ? "rotate-45 text-primary"
+                            : "text-muted-foreground group-hover:text-foreground"
+                        }`}
+                      />
                     </div>
-                    <h4 className="font-medium">{skill.name}</h4>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: EASE }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pl-9 pt-5 md:pl-10">
+                            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                              {cap.description}
+                            </p>
+                            <div className="mt-5 flex flex-wrap gap-2">
+                              {cap.stack.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="rounded-full border border-border bg-background/70 px-3 py-1 font-mono text-[11px] text-foreground/85"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -1,47 +1,67 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import { AlertOctagon, RefreshCw } from "lucide-react"
+import { useEffect } from "react";
 
 export default function GlobalError({
   error,
   reset,
 }: {
-  error: Error & { digest?: string }
-  reset: () => void
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
   useEffect(() => {
-    // Optionally log the error to an error reporting service
-    console.error(error)
-  }, [error])
+    console.error(error);
+  }, [error]);
 
   return (
     <html lang="fr">
-      <body className="bg-background">
-        <div className="flex flex-col items-center justify-center min-h-screen px-6">
-          <div className="relative mb-8">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="h-32 w-32 rounded-full bg-gradient-to-tr from-red-500 to-violet-600 opacity-20 blur-xl"></div>
-            </div>
-            <AlertOctagon className="h-24 w-24 text-red-600" />
-          </div>
-
-          <h1 className="text-4xl font-bold tracking-tight text-center mb-4 text-foreground">Erreur critique</h1>
-
-          <p className="text-xl text-muted-foreground text-center max-w-md mb-8">
-            Une erreur critique est survenue. Nous nous excusons pour ce désagrément.
-          </p>
-
-          <button
-            onClick={reset}
-            className="px-6 py-3 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-medium flex items-center"
-          >
-            <RefreshCw className="mr-2 h-4 w-4" /> Réessayer
-          </button>
-
-          {error.digest && <p className="mt-8 text-sm text-muted-foreground">Code d&apos;erreur: {error.digest}</p>}
-        </div>
+      <body
+        style={{
+          margin: 0,
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "#0B0B0D",
+          color: "#F2EFE9",
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          padding: "24px",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "12px",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            color: "#E85D3F",
+          }}
+        >
+          Erreur critique
+        </p>
+        <h1 style={{ fontSize: "2.25rem", margin: "16px 0 12px" }}>
+          Une erreur critique est survenue.
+        </h1>
+        <p style={{ color: "#9A9892", maxWidth: "420px", marginBottom: "28px" }}>
+          Impossible d&apos;afficher la page pour le moment. Vous pouvez réessayer.
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          style={{
+            backgroundColor: "#E85D3F",
+            color: "#0B0B0D",
+            border: "none",
+            borderRadius: "9999px",
+            padding: "12px 24px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Réessayer
+        </button>
       </body>
     </html>
-  )
+  );
 }

@@ -1,196 +1,290 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
+import { Magnetic } from "@/components/magnetic-button";
+import { asset, MARQUEE_ITEMS, PROFILE } from "@/lib/portfolio-data";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function HeroSection() {
-  const imageRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [yaoundeTime, setYaoundeTime] = useState<string>("");
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const watermarkX = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!imageRef.current) return;
-
-      const { clientX, clientY } = e;
-      const { left, top, width, height } =
-        imageRef.current.getBoundingClientRect();
-
-      const x = (clientX - left) / width - 0.5;
-      const y = (clientY - top) / height - 0.5;
-
-      imageRef.current.style.transform = `perspective(1000px) rotateY(${
-        x * 5
-      }deg) rotateX(${-y * 5}deg)`;
+    const formatTime = () => {
+      try {
+        return new Intl.DateTimeFormat("fr-FR", {
+          timeZone: PROFILE.timezone,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date());
+      } catch {
+        return "";
+      }
     };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    setYaoundeTime(formatTime());
+    const id = window.setInterval(() => setYaoundeTime(formatTime()), 1000);
+    return () => window.clearInterval(id);
   }, []);
-
-  const handleDownloadCV = () => {
-    const cvUrl = "/cv/mon CV.pdf.jpg";
-    const link = document.createElement("a");
-    link.href = cvUrl;
-    link.setAttribute("download", "CV-Christ-Fosso.pdf");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <section
+      ref={sectionRef}
       id="accueil"
-      className="relative w-full py-24 md:py-32 overflow-hidden"
+      className="relative overflow-x-clip pt-24 sm:pt-28"
     >
-      <div className="absolute inset-0 bg-mesh-pattern opacity-30"></div>
-      <div className="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-secondary/10 rounded-full blur-3xl"></div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 0.5, y: 0 }}
-        transition={{ duration: 1, repeat: Infinity, repeatType: "reverse" }}
-        className="absolute top-40 left-[10%] w-8 h-8 bg-primary/30 rounded-full"
+      {/* Subtle warm editorial ambient wash — zero neon purple */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full bg-primary/[0.08] blur-[120px]"
       />
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 0.4, y: 0 }}
-        transition={{
-          duration: 1.3,
-          delay: 0.2,
-          repeat: Infinity,
-          repeatType: "reverse",
-        }}
-        className="absolute top-60 right-[15%] w-6 h-6 bg-accent/30 rotate-45"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-6%] top-[36%] h-[360px] w-[360px] rounded-full bg-sand/[0.06] blur-[110px]"
       />
 
-      <div className="container relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col space-y-6"
-          >
-            <div className="space-y-2">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-primary/20 to-accent/20 text-sm font-medium border border-primary/20"
-              >
-                <span className="text-gradient">Développeur Full-Stack & Cybersécurité</span>
-              </motion.div>
-              <motion.h1
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="text-4xl md:text-5xl lg:text-6xl space-y-1.5 font-bold tracking-tight"
-              >
-                <span className="relative">Christ</span>{" "}
-                <span className="text-gradient">Fosso</span>
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="text-xl md:text-2xl text-muted-foreground mt-4"
-              >
-                Je transforme vos idées en{" "}
-                <span className="text-primary font-semibold">solutions numériques</span>{" "}
-                robustes et élégantes
-              </motion.p>
-            </div>
+      {/* Oversized scroll-linked background watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[54%] select-none overflow-hidden opacity-[0.03] dark:opacity-[0.035]"
+      >
+        <motion.p
+          style={{ x: watermarkX }}
+          className="whitespace-nowrap font-sans text-[clamp(8rem,22vw,20rem)] font-bold leading-none tracking-[-0.06em]"
+        >
+          SYSTEMS · CODE · SECURITY
+        </motion.p>
+      </div>
+
+      <div className="container relative z-10 pb-14 md:pb-20">
+        {/* Top editorial metadata strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
+        >
+          <span className="flex items-center gap-2.5 text-foreground/90">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+            Portfolio · Édition 2027
+          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span>{PROFILE.location}</span>
+            {yaoundeTime && (
+              <span className="tabular-nums text-foreground/80">
+                WAT {yaoundeTime}
+              </span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Main asymmetric editorial hero grid */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: display headline & CTA */}
+          <div className="lg:col-span-8">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
+              className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-sand"
+            >
+              {PROFILE.role}
+            </motion.p>
+
+            <h1 className="text-[clamp(2.6rem,5.75vw,5.4rem)] font-bold leading-[0.96] tracking-[-0.045em] text-foreground">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.85, delay: 0.12, ease: EASE }}
+                  className="block"
+                >
+                  Je conçois des
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.85, delay: 0.22, ease: EASE }}
+                  className="block"
+                >
+                  systèmes{" "}
+                  <em className="editorial-italic text-primary">rapides,</em>
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-2">
+                <motion.span
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.85, delay: 0.32, ease: EASE }}
+                  className="block"
+                >
+                  sûrs et{" "}
+                  <em className="editorial-italic text-foreground/85">
+                    mémorables.
+                  </em>
+                </motion.span>
+              </span>
+            </h1>
 
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="text-muted-foreground max-w-md"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.44, ease: EASE }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground"
             >
-              Étudiant en 3e année Systèmes et Réseaux à l&apos;Institut Africain d&apos;Informatique (IAI),
-              développeur web junior passionné par le développement full-stack, le pentesting web
-              et l&apos;intelligence artificielle.
+              {PROFILE.subheadline}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="flex flex-wrap gap-4"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.54, ease: EASE }}
+              className="mt-7 flex flex-wrap items-center gap-3.5"
             >
-              <Button size="lg" className="group relative overflow-hidden" asChild>
-                <a href="#contact">
-                  <span className="relative z-10 flex items-center">
-                    Me contacter
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+              <Magnetic>
+                <a
+                  id="hero-cta-projects"
+                  href="#projets"
+                  className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  Explorer mes projets
+                  <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </a>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-primary/30 hover:border-primary/80 transition-colors"
-                onClick={handleDownloadCV}
-              >
-                Télécharger mon CV
-              </Button>
-            </motion.div>
+              </Magnetic>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
-              className="flex items-center gap-4 pt-4"
-            >
-              <a
-                href="https://github.com/christ20351"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/Christ-fosso"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-accent transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-            </motion.div>
-          </motion.div>
+              <Magnetic strength={0.2}>
+                <a
+                  id="hero-cta-cv"
+                  href={asset(PROFILE.cvPath)}
+                  download="CV-Christ-Fosso.jpg"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-surface"
+                >
+                  <Download className="h-4 w-4" />
+                  Télécharger CV
+                </a>
+              </Magnetic>
 
+              <div className="ml-1 flex items-center gap-2">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Profil GitHub de Christ Fosso"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Profil LinkedIn de Christ Fosso"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right column: editorial portrait frame with scroll parallax */}
           <motion.div
-            ref={imageRef}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="relative aspect-square max-w-md mx-auto md:ml-auto transition-transform duration-200 ease-out"
+            initial={{ opacity: 0, clipPath: "inset(14% 0% 0% 0% round 16px)" }}
+            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+            transition={{ duration: 0.95, delay: 0.25, ease: EASE }}
+            style={{ y: portraitY }}
+            className="lg:col-span-4"
           >
-            <div className="absolute inset-0 blob bg-gradient-to-tr from-primary/20 via-accent/20 to-secondary/20 animate-pulse"></div>
-            <div className="relative h-full w-full blob overflow-hidden border-4 border-background shadow-xl">
-              <Image
-                src="/photo.jpg"
-                alt="Christ Fosso"
-                width={500}
-                height={500}
-                className="object-cover"
-                priority
-              />
-            </div>
+            <div className="group relative mx-auto max-w-[340px] overflow-hidden rounded-2xl border border-border bg-surface lg:max-w-none">
+              <div className="relative aspect-[4/4.6] w-full overflow-hidden">
+                <motion.img
+                  style={{ scale: portraitScale }}
+                  src={asset("/photo.jpg")}
+                  alt="Portrait de Christ Dimitri Faha Fosso"
+                  className="h-full w-full object-cover object-top grayscale-[45%] contrast-[1.08] brightness-[0.9] transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-[0.96] dark:brightness-[0.82] dark:contrast-[1.12] dark:sepia-[10%]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,hsl(var(--background)/0.45)_100%)] opacity-80 dark:opacity-100" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent" />
+              </div>
 
-            <div className="absolute -top-4 -right-4 w-12 h-12 bg-primary/30 rounded-full blur-md animate-float"></div>
-            <div
-              className="absolute -bottom-6 -left-6 w-16 h-16 bg-accent/30 rounded-full blur-md animate-float"
-              style={{ animationDelay: "1s" }}
-            ></div>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand">
+                    {PROFILE.coordinates}
+                  </p>
+                  <p className="mt-1 text-base font-semibold tracking-tight text-foreground">
+                    {PROFILE.name}
+                  </p>
+                </div>
+                <a
+                  href="#contact"
+                  aria-label="Contacter Christ Fosso"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 group-hover:rotate-12"
+                >
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           </motion.div>
+        </div>
+
+        {/* Key metrics strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.65, ease: EASE }}
+          className="mt-16 grid grid-cols-2 gap-6 border-t border-border pt-8 md:mt-20 md:grid-cols-4 md:gap-8"
+        >
+          {PROFILE.stats.map((stat) => (
+            <div key={stat.label} className="space-y-1">
+              <p className="text-3xl font-bold tracking-[-0.04em] text-foreground md:text-4xl">
+                {stat.value}
+              </p>
+              <p className="text-sm font-medium text-foreground/90">
+                {stat.label}
+              </p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                {stat.note}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Seamless infinite kinetic marquee */}
+      <div className="border-y border-border bg-surface/50 py-5">
+        <div className="marquee-viewport">
+          <div className="marquee-track items-center">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <div
+                key={`${item}-${idx}`}
+                className="flex shrink-0 items-center gap-8 pr-8"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 md:text-sm">
+                  {item}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-primary"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

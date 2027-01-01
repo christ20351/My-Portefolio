@@ -1,52 +1,48 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import Link from "next/link"
-import { AlertTriangle, RefreshCw } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect } from "react";
+import Link from "next/link";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 
-export default function Error({
+export default function ErrorPage({
   error,
   reset,
 }: {
-  error: Error & { digest?: string }
-  reset: () => void
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
   useEffect(() => {
-    // Optionally log the error to an error reporting service
-    console.error(error)
-  }, [error])
+    console.error(error);
+  }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-6">
-      <div className="relative mb-8">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-32 w-32 rounded-full bg-gradient-to-tr from-red-500 to-violet-600 opacity-20 blur-xl"></div>
-        </div>
-        <AlertTriangle className="h-24 w-24 text-red-600 dark:text-red-400" />
-      </div>
-
-      <h1 className="text-4xl font-bold tracking-tight text-center mb-4">Une erreur est survenue</h1>
-
-      <p className="text-xl text-muted-foreground text-center max-w-md mb-8">
-        Nous sommes désolés, quelque chose s&apos;est mal passé lors du chargement de cette page.
+    <main className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+        Erreur applicative
       </p>
-
-      <div className="flex flex-col sm:flex-row gap-4">
-        <Button
+      <h1 className="mt-4 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
+        Une erreur est survenue.
+      </h1>
+      <p className="mt-4 max-w-md text-sm text-muted-foreground sm:text-base">
+        Quelque chose s&apos;est mal passé lors du chargement de cette page.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
           onClick={reset}
-          size="lg"
-          className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
-          <RefreshCw className="mr-2 h-4 w-4" /> Réessayer
-        </Button>
-
-        <Button asChild variant="outline" size="lg">
-          <Link href="/">Retour à l&apos;accueil</Link>
-        </Button>
+          <RefreshCw className="h-4 w-4" />
+          Réessayer
+        </button>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Retour à l&apos;accueil
+        </Link>
       </div>
-
-      {error.digest && <p className="mt-8 text-sm text-muted-foreground">Code d&apos;erreur: {error.digest}</p>}
-    </div>
-  )
+    </main>
+  );
 }

@@ -1,39 +1,30 @@
-import Link from "next/link"
-import { FileQuestion } from 'lucide-react'
-import { Button } from "@/components/ui/button"
-import { Metadata } from "next"
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page introuvable",
- }
+  title: "404 — Page introuvable | Christ Fosso",
+};
+
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen min-h-[70vh] px-6">
-      <div className="relative mb-8">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-32 w-32 rounded-full bg-gradient-to-tr from-emerald-500 to-violet-600 opacity-20 blur-xl"></div>
-        </div>
-        <div className="relative flex items-center justify-center">
-          <FileQuestion className="h-24 w-24 text-emerald-600 dark:text-emerald-400" />
-          <span className="absolute text-5xl font-bold text-foreground">404</span>
-        </div>
-      </div>
-      
-      <h1 className="text-4xl font-bold tracking-tight text-center mb-4">
-        Page introuvable
-      </h1>
-      
-      <p className="text-xl text-muted-foreground text-center max-w-md mb-8">
-        La page que vous recherchez n&apos;existe pas ou a été déplacée.
+    <main className="flex min-h-[75vh] flex-col items-center justify-center px-6 text-center">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+        Erreur 404
       </p>
-      
-      <div className="flex flex-col sm:flex-row gap-4">
-        <Button asChild size="lg" className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white">
-          <Link href="/">
-            Retour à l&apos;accueil
-          </Link>
-        </Button> 
-      </div>
-    </div>
-  )
+      <h1 className="mt-4 text-5xl font-bold tracking-[-0.04em] sm:text-6xl">
+        Page <em className="editorial-italic text-foreground/80">introuvable.</em>
+      </h1>
+      <p className="mt-4 max-w-md text-sm text-muted-foreground sm:text-base">
+        La page que vous cherchez n&apos;existe pas ou a été déplacée.
+      </p>
+      <Link
+        href="/"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Retour à l&apos;accueil
+      </Link>
+    </main>
+  );
 }

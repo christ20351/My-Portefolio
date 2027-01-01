@@ -1,89 +1,66 @@
-import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { PROFILE } from "@/lib/portfolio-data";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="border-t bg-muted/40">
-      <div className="container py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+    <footer className="border-t border-border bg-surface/40">
+      <div className="container py-16 md:py-20">
+        <div className="flex flex-col justify-between gap-10 border-b border-border pb-14 lg:flex-row lg:items-end">
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="relative flex items-center justify-center h-10 w-10 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary via-accent to-secondary opacity-80 rotate-45 transform-gpu"></div>
-                <span className="relative text-xl font-bold text-primary-foreground">
-                  CF
-                </span>
-              </div>
-              <span className="font-bold">Christ Fosso</span>
-            </Link>
-            <p className="text-muted-foreground max-w-md">
-              Développeur full-stack et passionné de cybersécurité. Je transforme
-              des idées en solutions digitales performantes.
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-sand">
+              {PROFILE.availability}
             </p>
-            <div className="flex items-center gap-4 mt-6">
-              <Link
-                href="https://github.com/christ20351"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-secondary transition-colors"
-              >
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-              <Link
-                href="https://linkedin.com/in/Christ-fosso"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-accent transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-              <Link
-                href="mailto:haurushaurus48@gmail.com"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                <Mail className="h-5 w-5" />
-                <span className="sr-only">Email</span>
-              </Link>
-            </div>
+            <p className="text-[clamp(2.8rem,9vw,7rem)] font-bold leading-[0.9] tracking-[-0.055em] text-foreground">
+              {PROFILE.name}
+              <span className="text-primary">.</span>
+            </p>
           </div>
 
-          <div>
-            <h3 className="font-bold mb-4">Liens rapides</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="#accueil" className="text-muted-foreground hover:text-primary transition-colors">
-                  Accueil
-                </Link>
-              </li>
-              <li>
-                <Link href="#a-propos" className="text-muted-foreground hover:text-primary transition-colors">
-                  À propos
-                </Link>
-              </li>
-              <li>
-                <Link href="#experience" className="text-muted-foreground hover:text-primary transition-colors">
-                  Expérience
-                </Link>
-              </li>
-              <li>
-                <Link href="#projets" className="text-muted-foreground hover:text-primary transition-colors">
-                  Projets
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="text-muted-foreground hover:text-primary transition-colors">
-                  Contact
-                </Link>
-              </li>
-            </ul>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground/85 transition-colors hover:border-foreground/35 hover:text-foreground"
+            >
+              <Github className="h-4 w-4" />
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground/85 transition-colors hover:border-foreground/35 hover:text-foreground"
+            >
+              <Linkedin className="h-4 w-4" />
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium text-foreground/85 transition-colors hover:border-foreground/35 hover:text-foreground"
+            >
+              <Mail className="h-4 w-4" />
+              Email
+            </a>
           </div>
         </div>
 
-        <div className="border-t mt-12 pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {currentYear} Christ Fosso. Tous droits réservés.</p>
+        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <p>
+            © {currentYear} {PROFILE.fullName} — Tous droits réservés.
+          </p>
+          <a
+            href="#accueil"
+            className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.14em] text-foreground/80 transition-colors hover:text-primary"
+          >
+            Haut de page
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </footer>
